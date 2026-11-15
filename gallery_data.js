@@ -1,6 +1,6 @@
 window.GALLERY_DATA = {
-  "updated_ts": 1794739732,
-  "updated_at": "2026-11-15 18:48:52",
+  "updated_ts": 1794741371,
+  "updated_at": "2026-11-15 19:16:11",
   "days_window": 7,
   "total_count": 339,
   "liked_count": 0,
