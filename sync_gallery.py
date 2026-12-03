@@ -46,6 +46,7 @@ LEGACY_LIKES_FILE_NAME = "likes.json"
 LOCAL_APPLIED_FILE_NAME = ".sync_applied.json"
 THUMB_MAX_WIDTH = 560
 THUMB_QUALITY = 80
+THUMB_MAX_BYTES = 150 * 1024  # 单张缩略图体积严格控制在 150KB 以内
 
 OUTPUT_DIR = Path(__file__).resolve().parent
 COMFY_ROOT = OUTPUT_DIR.parent
@@ -616,33 +617,39 @@ def extract_comfy_metadata(
     return info
 
 
-def ensure_thumbnail(img_path: Path, thumb_dir: Path, rel_fallback: str) -> str:
-    """为原图生成轻量级 WebP 缩略图，返回相对路径"""
+def ensure_thumbnail(img_path: Path, thumb_dir: Path, thumb_name: str | None = None) -> str:
+    """为原图生成轻量级 WebP 缩略图 (宽 480~560px，体积 <=150KB)，返回标准相对路径；失败返回空串避免列表加载原图"""
     thumb_dir.mkdir(parents=True, exist_ok=True)
-    thumb_name = f"{img_path.stem}.webp"
+    thumb_name = thumb_name or f"{img_path.stem}.webp"
     thumb_path = thumb_dir / thumb_name
     rel_thumb = f"{THUMB_DIR_NAME}/{thumb_name}"
 
     try:
-        if thumb_path.exists() and thumb_path.stat().st_mtime >= img_path.stat().st_mtime:
+        if (
+            thumb_path.exists()
+            and thumb_path.stat().st_mtime >= img_path.stat().st_mtime
+            and 0 < thumb_path.stat().st_size <= THUMB_MAX_BYTES
+        ):
             return rel_thumb
 
         with Image.open(img_path) as im:
             w, h = im.size
-            if w > THUMB_MAX_WIDTH:
-                new_h = int(h * (THUMB_MAX_WIDTH / w))
-                im_resized = im.resize((THUMB_MAX_WIDTH, new_h), Image.Resampling.LANCZOS)
-            else:
-                im_resized = im.copy()
+            base_im = im.convert("RGB") if im.mode not in ("RGB", "RGBA") else im.copy()
 
-            if im_resized.mode not in ("RGB", "RGBA"):
-                im_resized = im_resized.convert("RGB")
-
-            im_resized.save(thumb_path, "WEBP", quality=THUMB_QUALITY, method=4)
+            # 优先以 560px/q80 生成；若复杂图像超过 150KB，逐档降宽/降质确保控制在 150KB 内
+            for max_w, qual in ((THUMB_MAX_WIDTH, THUMB_QUALITY), (560, 68), (500, 60), (480, 52)):
+                if w > max_w:
+                    new_h = max(1, int(h * (max_w / w)))
+                    im_resized = base_im.resize((max_w, new_h), Image.Resampling.LANCZOS)
+                else:
+                    im_resized = base_im
+                im_resized.save(thumb_path, "WEBP", quality=qual, method=4)
+                if thumb_path.stat().st_size <= THUMB_MAX_BYTES:
+                    break
         return rel_thumb
     except Exception as e:
         log(f"警告: 生成缩略图失败 {img_path.name}: {e}")
-        return rel_fallback
+        return ""
 
 
 def get_ahead_behind() -> tuple[int, int]:
@@ -753,13 +760,23 @@ def main() -> None:
     images_meta = []
     valid_thumb_names = set()
 
+    stem_counts: dict[str, int] = {}
+    for img_path, _, _ in target_entries:
+        stem_counts[img_path.stem] = stem_counts.get(img_path.stem, 0) + 1
+
     log("正在提取 ComfyUI 生成信息并生成预览缩略图...")
     for idx, (img_path, rel_path, cat) in enumerate(target_entries, 1):
         cached = cache_map.get(img_path.name)
-        meta = extract_comfy_metadata(img_path, rel_path, cat, cached)
-        thumb_rel = ensure_thumbnail(img_path, thumb_dir, rel_path)
+        meta = extract_comfy_metadata(img_path, rel_path.replace("\\", "/"), cat, cached)
+        tname = (
+            f"{img_path.stem}_{img_path.suffix.lstrip('.').lower()}.webp"
+            if stem_counts.get(img_path.stem, 0) > 1
+            else f"{img_path.stem}.webp"
+        )
+        thumb_rel = ensure_thumbnail(img_path, thumb_dir, tname)
         meta["thumb"] = thumb_rel
-        valid_thumb_names.add(Path(thumb_rel).name)
+        if thumb_rel:
+            valid_thumb_names.add(Path(thumb_rel).name)
         images_meta.append(meta)
         if idx % 50 == 0 or idx == len(target_entries):
             log(f"  已处理 {idx}/{len(target_entries)} 张图片...")
@@ -901,8 +918,8 @@ def main() -> None:
     log("🎉 双向同步全部完成！")
     log(f"❤️ 喜爱文件夹: {CATEGORY_DIRS['like']}")
     log(f"📌 保留文件夹: {CATEGORY_DIRS['keep']}")
-    log("👉 在线画廊地址 (手机/平板/其他电脑访问):")
-    log("   https://yumenggeng.github.io/miku-gallery/")
+    log("👉 在线画廊地址 (Cloudflare Pages / GitHub Pages):")
+    log("   https://yumenggeng.github.io/miku-gallery/  (以及绑定仓库的 *.pages.dev)")
     log("====================================================")
 
 

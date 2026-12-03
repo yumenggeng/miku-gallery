@@ -303,6 +303,8 @@
             flex-direction: column;
             transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
             position: relative;
+            content-visibility: auto;
+            contain-intrinsic-size: 260px 290px;
         }
         .card.cat-like { border-color: rgba(255, 71, 126, 0.5); }
         .card.cat-keep { border-color: rgba(59, 130, 246, 0.5); }
@@ -330,6 +332,48 @@
             object-fit: cover;
             transition: transform 0.35s ease;
             display: block;
+        }
+        .thumb-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            background: #0b0f17;
+            padding: 12px;
+            text-align: center;
+        }
+        .load-more-bar {
+            max-width: 1680px;
+            margin: 24px auto 8px;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .btn-load-more {
+            background: var(--bg-card);
+            color: var(--accent);
+            border: 1px solid rgba(57, 197, 187, 0.45);
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .btn-load-more:hover {
+            background: var(--accent);
+            color: #0b0e14;
+            border-color: var(--accent);
         }
         .card:hover .thumb-wrap img { transform: scale(1.04); }
 
@@ -985,9 +1029,9 @@
                 <option value="size-desc">文件大小 (从大到小)</option>
                 <option value="name-asc">文件名 (A → Z)</option>
             </select>
-            <label class="cdn-toggle" title="移动网络直接加载原图较慢时，勾选可通过 jsDelivr 全球 CDN 加速">
+            <label class="cdn-toggle" id="cdn-toggle-wrap" title="移动网络直接加载原图较慢时，勾选可通过 jsDelivr 全球 CDN 加速">
                 <input type="checkbox" id="cdn-checkbox">
-                <span>CDN 加速</span>
+                <span id="cdn-toggle-text">CDN 加速</span>
             </label>
             <button id="sync-status-btn" class="sync-btn unbound" onclick="openSyncModal()">
                 🔑 绑定云端同步
@@ -1001,6 +1045,11 @@
 
 <main>
     <div class="gallery-grid" id="gallery-grid"></div>
+    <div class="load-more-bar" id="load-more-bar" style="display:none;">
+        <span class="load-more-status" id="load-more-status"></span>
+        <button class="btn-load-more" id="load-more-btn" type="button" onclick="renderNextBatch()">加载更多图片</button>
+    </div>
+    <div id="scroll-sentinel" style="height:2px;" aria-hidden="true"></div>
 </main>
 
 <!-- 详情与高清原图弹窗 -->
@@ -1149,8 +1198,11 @@
         dislike: "👎 不喜欢"
     };
 
+    const BATCH_SIZE = 32;
     let allImages = [];
     let filteredImages = [];
+    let renderedCount = 0;
+    let activeFullLoader = null;
     let remoteItemsMap = {};     // 云端 gallery_state.json 中的 items
     let pendingOps = {};         // 本浏览器尚未成功推送至云端的增量修改
     let activeFilter = "ALL";    // "ALL" | "none" | "like" | "keep" | "dislike" | "YYYY-MM-DD"
@@ -1160,6 +1212,8 @@
     let syncTimer = null;
     let isFlushingSync = false;
     let needsAnotherFlush = false;
+
+    const IS_GITHUB_PAGES = location.hostname.endsWith(".github.io");
 
     function getToken() {
         return (localStorage.getItem(TOKEN_STORAGE_KEY) || "").trim();
@@ -1222,14 +1276,30 @@
         return (bytes / (1024 * 1024)).toFixed(2) + " MB";
     }
 
-    function getAssetUrl(relPath) {
+    function normalizeRelPath(relPath) {
         if (!relPath) return "";
-        const encoded = relPath.split("/").map(encodeURIComponent).join("/");
-        const useCdn = document.getElementById("cdn-checkbox").checked;
-        if (useCdn && location.protocol.startsWith("http")) {
+        let p = String(relPath).trim().replace(/\\/g, "/");
+        // 若意外包含 raw.githubusercontent.com / github.com / jsDelivr 外链前缀，强制转为当前域名相对路径
+        const rawMatch = p.match(/^https?:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/[^/]+\/(.+)$/i);
+        if (rawMatch) p = rawMatch[1];
+        const ghMatch = p.match(/^https?:\/\/github\.com\/[^/]+\/[^/]+\/(?:blob|raw)\/[^/]+\/(.+)$/i);
+        if (ghMatch) p = ghMatch[1];
+        const jsdMatch = p.match(/^https?:\/\/cdn\.jsdelivr\.net\/gh\/[^/]+\/[^/@]+@[^/]+\/(.+)$/i);
+        if (jsdMatch) p = jsdMatch[1];
+        return p.replace(/^(?:\.\/)+/, "").replace(/^\/+/, "");
+    }
+
+    function getAssetUrl(relPath) {
+        const clean = normalizeRelPath(relPath);
+        if (!clean) return "";
+        const encoded = clean.split("/").map(encodeURIComponent).join("/");
+        // Cloudflare Pages (*.pages.dev) 及本地/同源站点默认已由当前域边缘 CDN 加速，禁止绕道外部 jsDelivr
+        const cdnCheckbox = document.getElementById("cdn-checkbox");
+        const useJsDelivrFallback = IS_GITHUB_PAGES && cdnCheckbox && cdnCheckbox.checked;
+        if (useJsDelivrFallback) {
             return `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@${GITHUB_BRANCH}/${encoded}`;
         }
-        return encoded;
+        return `./${encoded}`;
     }
 
     function loadPendingOps() {
@@ -1309,41 +1379,56 @@
         return new TextDecoder("utf-8").decode(bytes);
     }
 
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    function applyRemoteParsedState(parsed) {
+        const nextMap = (parsed && parsed.items) ? parsed.items : {};
+        const changed = JSON.stringify(nextMap) !== JSON.stringify(remoteItemsMap);
+        remoteItemsMap = nextMap;
+        if (changed) {
+            recomputeImageStates();
+            buildCategoryChips();
+            applyFilters(true);
+            if (currentModalIdx !== -1) refreshModalStateSection();
+        }
+    }
+
     async function fetchRemoteState(silent = true) {
         const token = getToken();
         const headers = { "Accept": "application/vnd.github.v3+json" };
         if (token) headers["Authorization"] = `Bearer ${token}`;
 
         try {
-            const resp = await fetch(
+            const resp = await fetchWithTimeout(
                 `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${STATE_FILE}?ref=${GITHUB_BRANCH}&t=${Date.now()}`,
-                { headers, cache: "no-store" }
+                { headers, cache: "no-store" },
+                4500
             );
             if (resp.ok) {
                 const data = await resp.json();
                 remoteFileSha = data.sha;
                 const parsed = JSON.parse(decodeUtf8Base64(data.content));
-                remoteItemsMap = (parsed && parsed.items) ? parsed.items : {};
-                recomputeImageStates();
-                buildCategoryChips();
-                applyFilters();
-                if (currentModalIdx !== -1) refreshModalStateSection();
+                applyRemoteParsedState(parsed);
                 return true;
             }
         } catch (e) {
             if (!silent) console.warn("读取云端状态失败:", e);
         }
 
-        // 兜底从同源静态文件读取
+        // 兜底从同源静态文件读取（Cloudflare Pages 同域毫秒响应）
         try {
-            const resp = await fetch(`${STATE_FILE}?t=${Date.now()}`, { cache: "no-store" });
+            const resp = await fetchWithTimeout(`./${STATE_FILE}?t=${Date.now()}`, { cache: "no-store" }, 4000);
             if (resp.ok) {
                 const parsed = await resp.json();
-                remoteItemsMap = (parsed && parsed.items) ? parsed.items : {};
-                recomputeImageStates();
-                buildCategoryChips();
-                applyFilters();
-                if (currentModalIdx !== -1) refreshModalStateSection();
+                applyRemoteParsedState(parsed);
                 return true;
             }
         } catch (e) {}
@@ -1499,7 +1584,7 @@
         savePendingOps();
         recomputeImageStates();
         buildCategoryChips();
-        applyFilters();
+        applyFilters(true);
         if (currentModalIdx !== -1) refreshModalStateSection();
 
         const hasToken = !!getToken();
@@ -1589,7 +1674,7 @@
         applyFilters();
     }
 
-    function applyFilters() {
+    function applyFilters(preserveCount = false) {
         const q = document.getElementById("search-input").value.trim().toLowerCase();
         const sortMode = document.getElementById("sort-select").value;
 
@@ -1624,20 +1709,136 @@
             return 0;
         });
 
-        renderGallery();
+        renderGallery(preserveCount);
     }
 
-    function handleImgError(imgEl, rawUrl, altUrls = []) {
-        const step = Number(imgEl.dataset.errStep || "0");
-        const candidates = [rawUrl, ...altUrls].filter(Boolean);
-        if (step < candidates.length) {
-            imgEl.dataset.errStep = String(step + 1);
-            imgEl.src = candidates[step];
+    // 列表页严格只尝试加载轻量缩略图，绝不回落请求 3MB+ 高清原图
+    function handleThumbError(imgEl, thumbUrl) {
+        const retried = imgEl.dataset.thumbRetried === "1";
+        if (!retried && thumbUrl) {
+            imgEl.dataset.thumbRetried = "1";
+            setTimeout(() => {
+                if (imgEl.isConnected) imgEl.src = thumbUrl;
+            }, 800);
+            return;
+        }
+        const wrap = imgEl.parentElement;
+        if (!wrap) return;
+        imgEl.remove();
+        if (!wrap.querySelector(".thumb-placeholder")) {
+            const ph = document.createElement("div");
+            ph.className = "thumb-placeholder";
+            ph.textContent = "缩略图未就绪 · 点击查看原图";
+            wrap.appendChild(ph);
         }
     }
 
-    function renderGallery() {
+    function buildCardHtml(item, idx) {
+        const relRaw = item.path || item.name;
+        const thumbUrl = item.thumb ? getAssetUrl(item.thumb) : "";
+        const rawUrl = getAssetUrl(relRaw);
+        const resText = (item.width && item.height) ? `${item.width}×${item.height}` : formatBytes(item.size);
+        const seedText = item.seed != null ? item.seed : "点击查看";
+        const posShort = item.positive || item.positive_template || "（点击查看内置参数信息）";
+        const timeShort = (item.date || "").slice(5, 16);
+        const cat = item.category || "none";
+        const dispName = item.displayName || item.name;
+
+        const thumbW = item.width ? Math.min(560, item.width) : 560;
+        const thumbH = (item.width && item.height) ? Math.max(1, Math.round(thumbW * (item.height / item.width))) : 315;
+        const fetchPri = idx < 6 ? "" : ` fetchpriority="low"`;
+
+        const catTagHtml = cat === "like"
+            ? `<span class="badge-cat-tag like">❤️ 喜爱</span>`
+            : cat === "keep"
+            ? `<span class="badge-cat-tag keep">📌 保留</span>`
+            : cat === "dislike"
+            ? `<span class="badge-cat-tag dislike">👎 待删</span>`
+            : "";
+
+        const imgHtml = thumbUrl
+            ? `<img src="${thumbUrl}" width="${thumbW}" height="${thumbH}" loading="lazy" decoding="async"${fetchPri} alt="${escapeHtml(dispName)}" onerror="handleThumbError(this, '${escapeJs(thumbUrl)}')">`
+            : `<div class="thumb-placeholder">暂无缩略图 · 点击查看原图</div>`;
+
+        return `
+        <div class="card cat-${cat}">
+            <div class="thumb-wrap" onclick="openModal(${idx})">
+                <div class="cat-pill-bar" onclick="event.stopPropagation()">
+                    <button class="cat-icon-btn ${cat === 'like' ? 'active-like' : ''}" onclick="setImageCategory('${escapeJs(item.name)}', 'like', event)" title="${cat === 'like' ? '取消喜爱' : '加入喜爱'}">❤️</button>
+                    <button class="cat-icon-btn ${cat === 'keep' ? 'active-keep' : ''}" onclick="setImageCategory('${escapeJs(item.name)}', 'keep', event)" title="${cat === 'keep' ? '取消保留' : '加入保留'}">📌</button>
+                    <button class="cat-icon-btn ${cat === 'dislike' ? 'active-dislike' : ''}" onclick="setImageCategory('${escapeJs(item.name)}', 'dislike', event)" title="${cat === 'dislike' ? '取消不喜欢' : '标记不喜欢(同步删除)'}">👎</button>
+                </div>
+                ${imgHtml}
+                <span class="badge-res">${resText}</span>
+                ${timeShort ? `<span class="badge-date">${timeShort}</span>` : ""}
+                ${catTagHtml}
+            </div>
+            <div class="card-body">
+                <div class="meta-top">
+                    <div class="seed-line">
+                        <span class="seed-val" onclick="copyRawText('${item.seed || ''}')" title="点击复制 Seed">Seed: ${seedText}</span>
+                        <span style="color:var(--text-dim);font-weight:400;font-size:0.7rem;">${formatBytes(item.size)}</span>
+                    </div>
+                    <div class="prompt-preview" title="${escapeHtml(posShort)}">${escapeHtml(posShort)}</div>
+                    <div class="file-row" title="${escapeHtml(dispName)}${item.hasPendingRename ? ' (待电脑同步改名)' : ''}">
+                        <span class="file-line ${item.hasPendingRename ? 'renamed' : ''}" onclick="openRenameModal('${escapeJs(item.name)}')">${item.hasPendingRename ? '✏️ ' : ''}${escapeHtml(dispName)}</span>
+                        <button class="btn-rename-mini" onclick="openRenameModal('${escapeJs(item.name)}')" title="重命名此图片">✏️</button>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-info" onclick="openModal(${idx})">ⓘ 查看参数</button>
+                    <a class="btn btn-dl" href="${rawUrl}" download="${escapeHtml(dispName)}" target="_blank">⬇ 下载原图</a>
+                </div>
+            </div>
+        </div>`;
+    }
+
+    function updateLoadMoreBar() {
+        const bar = document.getElementById("load-more-bar");
+        const statusEl = document.getElementById("load-more-status");
+        const btn = document.getElementById("load-more-btn");
+        if (!bar) return;
+
+        if (filteredImages.length === 0) {
+            bar.style.display = "none";
+            return;
+        }
+        bar.style.display = "flex";
+        if (renderedCount < filteredImages.length) {
+            statusEl.textContent = `已加载 ${renderedCount} / ${filteredImages.length} 张缩略图`;
+            btn.style.display = "inline-block";
+        } else {
+            statusEl.textContent = `已全部加载共 ${filteredImages.length} 张图片`;
+            btn.style.display = "none";
+        }
+    }
+
+    function appendCardsRange(startIdx, endIdx) {
         const grid = document.getElementById("gallery-grid");
+        const clampedEnd = Math.min(endIdx, filteredImages.length);
+        if (startIdx >= clampedEnd) {
+            updateLoadMoreBar();
+            return;
+        }
+        let html = "";
+        for (let i = startIdx; i < clampedEnd; i++) {
+            html += buildCardHtml(filteredImages[i], i);
+        }
+        grid.insertAdjacentHTML("beforeend", html);
+        renderedCount = clampedEnd;
+        updateLoadMoreBar();
+    }
+
+    function renderNextBatch() {
+        if (renderedCount >= filteredImages.length) return;
+        appendCardsRange(renderedCount, renderedCount + BATCH_SIZE);
+    }
+
+    function renderGallery(preserveCount = false) {
+        const grid = document.getElementById("gallery-grid");
+        const prevCount = renderedCount;
+        renderedCount = 0;
+
         if (filteredImages.length === 0) {
             const emptyHintMap = {
                 like: "「❤️ 喜爱」分类中还没有图片。点击图片左上角的 ❤️ 即可加入喜爱（再次点击可取消）。",
@@ -1647,62 +1848,15 @@
             };
             const msg = emptyHintMap[activeFilter] || "没有找到匹配的图片";
             grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);">${msg}</div>`;
+            updateLoadMoreBar();
             return;
         }
 
-        const html = filteredImages.map((item, idx) => {
-            const relRaw = item.path || item.name;
-            const thumbUrl = getAssetUrl(item.thumb || relRaw);
-            const rawUrl = getAssetUrl(relRaw);
-            const resText = (item.width && item.height) ? `${item.width}×${item.height}` : formatBytes(item.size);
-            const seedText = item.seed != null ? item.seed : "点击查看";
-            const posShort = item.positive || item.positive_template || "（点击查看内置参数信息）";
-            const timeShort = (item.date || "").slice(5, 16);
-            const cat = item.category || "none";
-            const dispName = item.displayName || item.name;
-
-            const catTagHtml = cat === "like"
-                ? `<span class="badge-cat-tag like">❤️ 喜爱</span>`
-                : cat === "keep"
-                ? `<span class="badge-cat-tag keep">📌 保留</span>`
-                : cat === "dislike"
-                ? `<span class="badge-cat-tag dislike">👎 待删</span>`
-                : "";
-
-            return `
-            <div class="card cat-${cat}">
-                <div class="thumb-wrap" onclick="openModal(${idx})">
-                    <div class="cat-pill-bar" onclick="event.stopPropagation()">
-                        <button class="cat-icon-btn ${cat === 'like' ? 'active-like' : ''}" onclick="setImageCategory('${escapeJs(item.name)}', 'like', event)" title="${cat === 'like' ? '取消喜爱' : '加入喜爱'}">❤️</button>
-                        <button class="cat-icon-btn ${cat === 'keep' ? 'active-keep' : ''}" onclick="setImageCategory('${escapeJs(item.name)}', 'keep', event)" title="${cat === 'keep' ? '取消保留' : '加入保留'}">📌</button>
-                        <button class="cat-icon-btn ${cat === 'dislike' ? 'active-dislike' : ''}" onclick="setImageCategory('${escapeJs(item.name)}', 'dislike', event)" title="${cat === 'dislike' ? '取消不喜欢' : '标记不喜欢(同步删除)'}">👎</button>
-                    </div>
-                    <img src="${thumbUrl}" loading="lazy" alt="${escapeHtml(dispName)}" onerror="handleImgError(this, '${rawUrl}')">
-                    <span class="badge-res">${resText}</span>
-                    ${timeShort ? `<span class="badge-date">${timeShort}</span>` : ""}
-                    ${catTagHtml}
-                </div>
-                <div class="card-body">
-                    <div class="meta-top">
-                        <div class="seed-line">
-                            <span class="seed-val" onclick="copyRawText('${item.seed || ''}')" title="点击复制 Seed">Seed: ${seedText}</span>
-                            <span style="color:var(--text-dim);font-weight:400;font-size:0.7rem;">${formatBytes(item.size)}</span>
-                        </div>
-                        <div class="prompt-preview" title="${escapeHtml(posShort)}">${escapeHtml(posShort)}</div>
-                        <div class="file-row" title="${escapeHtml(dispName)}${item.hasPendingRename ? ' (待电脑同步改名)' : ''}">
-                            <span class="file-line ${item.hasPendingRename ? 'renamed' : ''}" onclick="openRenameModal('${escapeJs(item.name)}')">${item.hasPendingRename ? '✏️ ' : ''}${escapeHtml(dispName)}</span>
-                            <button class="btn-rename-mini" onclick="openRenameModal('${escapeJs(item.name)}')" title="重命名此图片">✏️</button>
-                        </div>
-                    </div>
-                    <div class="card-actions">
-                        <button class="btn btn-info" onclick="openModal(${idx})">ⓘ 查看参数</button>
-                        <a class="btn btn-dl" href="${rawUrl}" download="${escapeHtml(dispName)}" target="_blank">⬇ 下载原图</a>
-                    </div>
-                </div>
-            </div>`;
-        }).join("");
-
-        grid.innerHTML = html;
+        grid.innerHTML = "";
+        const targetCount = preserveCount
+            ? Math.min(filteredImages.length, Math.max(BATCH_SIZE, prevCount))
+            : Math.min(filteredImages.length, BATCH_SIZE);
+        appendCardsRange(0, targetCount);
     }
 
     function escapeHtml(str) {
@@ -1761,13 +1915,23 @@
         }
     }
 
+    function cancelPendingModalImage() {
+        if (activeFullLoader) {
+            activeFullLoader.onload = null;
+            activeFullLoader.onerror = null;
+            activeFullLoader.src = "";
+            activeFullLoader = null;
+        }
+    }
+
     function openModal(idx) {
         if (idx < 0 || idx >= filteredImages.length) return;
+        cancelPendingModalImage();
         currentModalIdx = idx;
         const item = filteredImages[idx];
         const relRaw = item.path || item.name;
         const rawUrl = getAssetUrl(relRaw);
-        const thumbUrl = getAssetUrl(item.thumb || relRaw);
+        const thumbUrl = item.thumb ? getAssetUrl(item.thumb) : rawUrl;
         const dispName = item.displayName || item.name;
 
         const modalEl = document.getElementById("modal");
@@ -1779,14 +1943,16 @@
         statusEl.textContent = `正在加载原图 (${formatBytes(item.size)})... [${idx + 1}/${filteredImages.length}]`;
 
         const fullLoader = new Image();
+        fullLoader.decoding = "async";
+        activeFullLoader = fullLoader;
         fullLoader.onload = () => {
-            if (currentModalIdx === idx) {
+            if (currentModalIdx === idx && activeFullLoader === fullLoader) {
                 imgEl.src = fullLoader.src;
                 statusEl.textContent = `原图已加载 (${item.width || fullLoader.naturalWidth}×${item.height || fullLoader.naturalHeight}, ${formatBytes(item.size)}) [${idx + 1}/${filteredImages.length}]`;
             }
         };
         fullLoader.onerror = () => {
-            if (currentModalIdx === idx) {
+            if (currentModalIdx === idx && activeFullLoader === fullLoader) {
                 statusEl.textContent = `当前显示高清缩略图 (${item.width || '?'}×${item.height || '?'}) · 原图可待电脑上传完毕后下载`;
             }
         };
@@ -1845,6 +2011,7 @@
     }
 
     function closeModal() {
+        cancelPendingModalImage();
         document.getElementById("modal").classList.remove("open");
         document.body.style.overflow = "";
         currentModalIdx = -1;
@@ -1951,7 +2118,7 @@
         };
         savePendingOps();
         recomputeImageStates();
-        renderGallery();
+        renderGallery(true);
         if (currentModalIdx !== -1) refreshModalStateSection();
         closeRenameModal();
 
@@ -2099,20 +2266,63 @@
         if (e.key === "ArrowRight") navigateModal(1);
     });
 
-    document.getElementById("search-input").addEventListener("input", applyFilters);
-    document.getElementById("sort-select").addEventListener("change", applyFilters);
+    let searchDebounceTimer = null;
+    document.getElementById("search-input").addEventListener("input", () => {
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => applyFilters(false), 120);
+    });
+    document.getElementById("sort-select").addEventListener("change", () => applyFilters(false));
     document.getElementById("cdn-checkbox").addEventListener("change", () => {
-        renderGallery();
+        renderGallery(true);
         if (currentModalIdx !== -1) openModal(currentModalIdx);
     });
 
+    function configureCdnUi() {
+        const wrap = document.getElementById("cdn-toggle-wrap");
+        const cb = document.getElementById("cdn-checkbox");
+        const txt = document.getElementById("cdn-toggle-text");
+        if (!wrap || !cb || !txt) return;
+        if (!IS_GITHUB_PAGES) {
+            // *.pages.dev 与本地同源直接走当前域边缘 CDN / 相对路径，避免误切换 jsDelivr 降速
+            cb.checked = false;
+            cb.style.display = "none";
+            txt.textContent = location.hostname.endsWith(".pages.dev") ? "⚡ Cloudflare CDN" : "⚡ 同源相对路径";
+            wrap.title = "当前页面已直接从本域名相对路径加载，无需绕行第三方 jsDelivr";
+        }
+    }
+
+    function setupInfiniteScroll() {
+        const sentinel = document.getElementById("scroll-sentinel");
+        if ("IntersectionObserver" in window && sentinel) {
+            const observer = new IntersectionObserver(entries => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting && renderedCount < filteredImages.length) {
+                        renderNextBatch();
+                    }
+                }
+            }, { rootMargin: "420px 0px" });
+            observer.observe(sentinel);
+        }
+        window.addEventListener("scroll", () => {
+            if (renderedCount >= filteredImages.length) return;
+            const doc = document.documentElement;
+            if (window.innerHeight + window.scrollY >= doc.scrollHeight - 480) {
+                renderNextBatch();
+            }
+        }, { passive: true });
+    }
+
     async function initGallery() {
+        configureCdnUi();
+        setupInfiniteScroll();
         absorbTokenFromUrlHash();
         loadPendingOps();
 
         if (window.GALLERY_DATA && Array.isArray(window.GALLERY_DATA.images)) {
             allImages = window.GALLERY_DATA.images.map(img => ({
                 ...img,
+                path: normalizeRelPath(img.path || img.name),
+                thumb: normalizeRelPath(img.thumb || ""),
                 baseCategory: img.category || (img.liked ? "like" : "none"),
                 category: img.category || (img.liked ? "like" : "none"),
                 displayName: img.name,
@@ -2120,7 +2330,7 @@
             }));
             recomputeImageStates();
             buildCategoryChips();
-            applyFilters();
+            applyFilters(false);
             await fetchRemoteState(true);
             if (Object.keys(pendingOps).length > 0 && getToken()) {
                 flushCloudSync();
