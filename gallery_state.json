@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796268563,
-  "updated_at": "2026-12-03 11:29:23",
+  "updated_ts": 1796268617,
+  "updated_at": "2026-12-03 11:30:17",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -757,6 +757,11 @@
       "category": "dislike",
       "rename_to": "",
       "updated_ts": 1796268561
+    },
+    "ComfyUI_2026-11-12_HH-17-20_00003_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796268615
     }
   }
 }
