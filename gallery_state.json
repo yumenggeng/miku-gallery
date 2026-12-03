@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282903,
-  "updated_at": "2026-12-03 15:28:23",
+  "updated_ts": 1796282934,
+  "updated_at": "2026-12-03 15:28:54",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -190,8 +190,8 @@
     },
     "ComfyUI_2026-11-13_HH-18-53_00012_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796277632
+      "rename_to": "初音巫女服屋内.png",
+      "updated_ts": 1796282933
     },
     "ComfyUI_2026-11-13_HH-18-53_00013_.png": {
       "category": "keep",
