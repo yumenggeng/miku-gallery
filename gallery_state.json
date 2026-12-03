@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282419,
-  "updated_at": "2026-12-03 15:20:19",
+  "updated_ts": 1796282471,
+  "updated_at": "2026-12-03 15:21:11",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "keep",
@@ -60,8 +60,8 @@
     },
     "ComfyUI_2026-11-12_HH-21-57_00005_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796277664
+      "rename_to": "初音吃蛋糕.png",
+      "updated_ts": 1796282469
     },
     "ComfyUI_2026-11-12_HH-21-57_00006_.png": {
       "category": "keep",
