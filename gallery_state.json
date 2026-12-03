@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796283143,
-  "updated_at": "2026-12-03 15:32:23",
+  "updated_ts": 1796283164,
+  "updated_at": "2026-12-03 15:32:44",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -245,8 +245,8 @@
     },
     "ComfyUI_2026-11-13_HH-40-31_00002_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796277614
+      "rename_to": "初音女仆装喝酒.png",
+      "updated_ts": 1796283162
     },
     "ComfyUI_2026-11-13_HH-45-10_00002_.png": {
       "category": "keep",
