@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282289,
-  "updated_at": "2026-12-03 15:18:09",
+  "updated_ts": 1796282317,
+  "updated_at": "2026-12-03 15:18:37",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "keep",
@@ -35,8 +35,8 @@
     },
     "ComfyUI_2026-11-12_HH-17-19_00003_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796268428
+      "rename_to": "初音小屋脱衣.png",
+      "updated_ts": 1796282316
     },
     "ComfyUI_2026-11-12_HH-17-19_00009_.png": {
       "category": "keep",
