@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796264795,
-  "updated_at": "2026-12-03 10:26:35",
+  "updated_ts": 1796264797,
+  "updated_at": "2026-12-03 10:26:37",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -414,9 +414,9 @@
       "updated_ts": 1796264750
     },
     "ComfyUI_2026-11-14_HH-05-44_00018_.png": {
-      "category": "none",
+      "category": "like",
       "rename_to": "初音花裙海滩边.png",
-      "updated_ts": 1796264793
+      "updated_ts": 1796264795
     }
   }
 }
