@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796283085,
-  "updated_at": "2026-12-03 15:31:25",
+  "updated_ts": 1796283104,
+  "updated_at": "2026-12-03 15:31:44",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -225,8 +225,8 @@
     },
     "ComfyUI_2026-11-13_HH-40-30_00006_.png": {
       "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796283084
+      "rename_to": "初音巫女服趴扶脸.png",
+      "updated_ts": 1796283103
     },
     "ComfyUI_2026-11-13_HH-40-30_00007_.png": {
       "category": "keep",
