@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796283797,
-  "updated_at": "2026-12-03 15:43:17",
+  "updated_ts": 1796283822,
+  "updated_at": "2026-12-03 15:43:42",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -700,8 +700,8 @@
     },
     "e2e_v2_mode1_img2_00002_.png": {
       "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796283775
+      "rename_to": "初音花裙海边2.png",
+      "updated_ts": 1796283821
     },
     "ablate_v4_img2_00001_.png": {
       "category": "dislike",
