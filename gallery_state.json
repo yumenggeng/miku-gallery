@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796283587,
-  "updated_at": "2026-12-03 15:39:47",
+  "updated_ts": 1796283604,
+  "updated_at": "2026-12-03 15:40:04",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -655,8 +655,8 @@
     },
     "ComfyUI_2026-12-02_HH-30-30_00001_.png": {
       "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796283586
+      "rename_to": "主控和影心牵手在湖面.png",
+      "updated_ts": 1796283603
     }
   }
 }
