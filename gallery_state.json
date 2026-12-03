@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796264498,
-  "updated_at": "2026-12-03 10:21:38",
+  "updated_ts": 1796264546,
+  "updated_at": "2026-12-03 10:22:26",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -359,9 +359,9 @@
       "updated_ts": 1796264353
     },
     "ComfyUI_2026-11-14_HH-08-29_00007_.png": {
-      "category": "none",
+      "category": "like",
       "rename_to": "初音条纹背带裤樱花富士山.png",
-      "updated_ts": 1796264414
+      "updated_ts": 1796264544
     },
     "ComfyUI_2026-11-14_HH-08-29_00006_.png": {
       "category": "dislike",
