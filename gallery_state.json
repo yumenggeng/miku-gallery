@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796283383,
-  "updated_at": "2026-12-03 15:36:23",
+  "updated_ts": 1796283386,
+  "updated_at": "2026-12-03 15:36:26",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -599,9 +599,9 @@
       "updated_ts": 1796283362
     },
     "ComfyUI_2026-12-01_HH-05-50_00001_.png": {
-      "category": "none",
+      "category": "like",
       "rename_to": "少女撩发回头.png",
-      "updated_ts": 1796283382
+      "updated_ts": 1796283384
     }
   }
 }
