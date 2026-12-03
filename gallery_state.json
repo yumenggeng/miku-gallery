@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796263664,
-  "updated_at": "2026-12-03 10:07:44",
+  "updated_ts": 1796263667,
+  "updated_at": "2026-12-03 10:07:47",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -287,6 +287,16 @@
       "category": "dislike",
       "rename_to": "",
       "updated_ts": 1796263663
+    },
+    "Test2_MangaCharSwap_v3_2K_00001_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263664
+    },
+    "Test2_MangaCharSwap_2K_00002_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263666
     }
   }
 }
