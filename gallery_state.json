@@ -1,272 +1,152 @@
 {
   "version": 2,
-  "updated_ts": 1796283822,
-  "updated_at": "2026-12-03 15:43:42",
+  "updated_ts": 1796283933,
+  "updated_at": "2026-12-03 15:45:33",
   "items": {
-    "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282667
-    },
     "ComfyUI_2026-11-12_HH-08-40_00006_.png": {
       "category": "keep",
       "rename_to": "",
       "updated_ts": 1796277648
-    },
-    "ComfyUI_2026-11-12_HH-08-40_00007_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282629
-    },
-    "ComfyUI_2026-11-12_HH-08-40_00008_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282622
-    },
-    "ComfyUI_2026-11-12_HH-08-40_00009_.png": {
-      "category": "like",
-      "rename_to": "初音脸部特写.png",
-      "updated_ts": 1796282861
-    },
-    "ComfyUI_2026-11-12_HH-12-51_00001_.png": {
-      "category": "keep",
-      "rename_to": "初音黑礼服小屋.png",
-      "updated_ts": 1796282287
-    },
-    "ComfyUI_2026-11-12_HH-17-19_00003_.png": {
-      "category": "keep",
-      "rename_to": "初音小屋脱衣.png",
-      "updated_ts": 1796282316
-    },
-    "ComfyUI_2026-11-12_HH-17-19_00009_.png": {
-      "category": "keep",
-      "rename_to": "初音卧室内衣.png",
-      "updated_ts": 1796282346
     },
     "ComfyUI_2026-11-12_HH-17-20_00012_.png": {
       "category": "keep",
       "rename_to": "",
       "updated_ts": 1796269642
     },
-    "ComfyUI_2026-11-12_HH-21-57_00001_.png": {
+    "ComfyUI_2026-11-26_HH-16-55_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282137
+    },
+    "ComfyUI_2026-11-26_HH-17-20_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282139
+    },
+    "ComfyUI_2026-11-26_HH-38-03_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282142
+    },
+    "ComfyUI_2026-11-26_HH-51-36_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282136
+    },
+    "ComfyUI_2026-11-27_HH-03-07_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282148
+    },
+    "ComfyUI_2026-11-27_HH-09-05_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282150
+    },
+    "ComfyUI_2026-11-27_HH-21-49_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282149
+    },
+    "ComfyUI_2026-11-27_HH-39-12_00001_ .png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282151
+    },
+    "ComfyUI_2026-11-30_HH-05-57_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282157
+    },
+    "ComfyUI_2026-11-30_HH-08-50_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282158
+    },
+    "ComfyUI_2026-11-30_HH-42-33_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282152
+    },
+    "ComfyUI_2026-11-30_HH-46-15_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282154
+    },
+    "ComfyUI_2026-11-30_HH-51-18_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282154
+    },
+    "ComfyUI_2026-11-30_HH-56-06_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282155
+    },
+    "ComfyUI_2026-12-01_HH-17-58_00001_.png": {
       "category": "keep",
-      "rename_to": "初音巫女服扶脸.png",
-      "updated_ts": 1796282396
-    },
-    "ComfyUI_2026-11-12_HH-21-57_00003_.png": {
-      "category": "keep",
-      "rename_to": "初音露肩浴袍.png",
-      "updated_ts": 1796282418
-    },
-    "ComfyUI_2026-11-12_HH-21-57_00005_.png": {
-      "category": "dislike",
-      "rename_to": "初音吃蛋糕.png",
-      "updated_ts": 1796282473
-    },
-    "ComfyUI_2026-11-12_HH-21-57_00006_.png": {
-      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796282503
+      "updated_ts": 1796283413
     },
-    "ComfyUI_2026-11-12_HH-25-57_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282590
-    },
-    "ComfyUI_2026-11-12_HH-25-57_00002_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282615
-    },
-    "ComfyUI_2026-11-12_HH-25-57_00005_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282612
-    },
-    "ComfyUI_2026-11-12_HH-25-57_00006_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282614
-    },
-    "ComfyUI_2026-11-12_HH-25-58_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282616
-    },
-    "ComfyUI_2026-11-12_HH-39-10_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282640
-    },
-    "ComfyUI_2026-11-12_HH-39-10_00003_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282651
-    },
-    "ComfyUI_2026-11-12_HH-39-10_00006_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282647
-    },
-    "ComfyUI_2026-11-12_HH-52-16_00002_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282488
-    },
-    "ComfyUI_2026-11-12_HH-52-17_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282497
-    },
-    "ComfyUI_2026-11-12_HH-52-17_00003_.png": {
-      "category": "keep",
-      "rename_to": "初音巫女服雨后.png",
-      "updated_ts": 1796282539
-    },
-    "ComfyUI_2026-11-12_HH-52-17_00004_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282510
-    },
-    "ComfyUI_2026-11-12_HH-52-17_00005_.png": {
-      "category": "keep",
-      "rename_to": "初音浴袍大街雨后.png",
-      "updated_ts": 1796282565
-    },
-    "ComfyUI_2026-11-12_HH-52-17_00007_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282587
-    },
-    "ComfyUI_2026-11-13_HH-10-40_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796283033
-    },
-    "ComfyUI_2026-11-13_HH-18-52_00008_.png": {
+    "ComfyUI_catgirl_cloud_rella_00002_.png": {
       "category": "like",
-      "rename_to": "初音屋内酒后.png",
-      "updated_ts": 1796282859
-    },
-    "ComfyUI_2026-11-13_HH-18-52_00009_.png": {
-      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796282706
+      "updated_ts": 1796282143
     },
-    "ComfyUI_2026-11-13_HH-18-52_00010_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282674
-    },
-    "ComfyUI_2026-11-13_HH-18-53_00004_.png": {
+    "ComfyUI_catgirl_cloud_rella_wind_00003_.png": {
       "category": "like",
-      "rename_to": "初音露肩小屋.png",
-      "updated_ts": 1796282698
-    },
-    "ComfyUI_2026-11-13_HH-18-53_00005_.png": {
-      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796282868
+      "updated_ts": 1796282147
     },
-    "ComfyUI_2026-11-13_HH-18-53_00006_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282879
-    },
-    "ComfyUI_2026-11-13_HH-18-53_00007_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282892
-    },
-    "ComfyUI_2026-11-13_HH-18-53_00010_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282897
-    },
-    "ComfyUI_2026-11-13_HH-18-53_00011_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282902
-    },
-    "ComfyUI_2026-11-13_HH-18-53_00012_.png": {
+    "ComfyUI_catgirl_cloud_test2_00001_.png": {
       "category": "like",
-      "rename_to": "初音巫女服屋内.png",
-      "updated_ts": 1796282934
-    },
-    "ComfyUI_2026-11-13_HH-18-53_00013_.png": {
-      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796282940
+      "updated_ts": 1796282139
     },
-    "ComfyUI_2026-11-13_HH-21-03_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796283038
-    },
-    "ComfyUI_2026-11-13_HH-23-37_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796283041
-    },
-    "ComfyUI_2026-11-13_HH-36-59_00001_.png": {
+    "ComfyUI_catgirl_cloud_test3_00001_.png": {
       "category": "like",
-      "rename_to": "初音侧躺.png",
-      "updated_ts": 1796283075
-    },
-    "ComfyUI_2026-11-13_HH-38-12_00001_.png": {
-      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796282983
+      "updated_ts": 1796282140
     },
-    "ComfyUI_2026-11-13_HH-39-57_00001_.png": {
+    "ComfyUI_catgirl_cloud_test4_00001_.png": {
       "category": "like",
-      "rename_to": "初音水手服屋内.png",
-      "updated_ts": 1796282987
-    },
-    "ComfyUI_2026-11-13_HH-40-30_00006_.png": {
-      "category": "like",
-      "rename_to": "初音巫女服趴扶脸.png",
-      "updated_ts": 1796283103
-    },
-    "ComfyUI_2026-11-13_HH-40-30_00007_.png": {
-      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796283109
+      "updated_ts": 1796282142
     },
-    "ComfyUI_2026-11-13_HH-40-30_00008_.png": {
-      "category": "dislike",
+    "tifa扶发.png": {
+      "category": "like",
       "rename_to": "",
-      "updated_ts": 1796283116
+      "updated_ts": 1796283246
     },
-    "ComfyUI_2026-11-13_HH-40-31_00001_.png": {
+    "主控和影心牵手.png": {
       "category": "like",
-      "rename_to": "初音沙发水手服.png",
-      "updated_ts": 1796283141
-    },
-    "ComfyUI_2026-11-13_HH-40-31_00002_.png": {
-      "category": "like",
-      "rename_to": "初音女仆装喝酒.png",
-      "updated_ts": 1796283164
-    },
-    "ComfyUI_2026-11-13_HH-45-10_00002_.png": {
-      "category": "like",
-      "rename_to": "初音常服海滩.png",
-      "updated_ts": 1796283186
-    },
-    "ComfyUI_2026-11-13_HH-45-30_00001_.png": {
-      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796282994
+      "updated_ts": 1796283578
     },
-    "ComfyUI_2026-11-13_HH-52-54_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796282997
-    },
-    "ComfyUI_2026-11-13_HH-56-16_00001_.png": {
+    "主控和影心牵手2.png": {
       "category": "like",
-      "rename_to": "初音巫女服.png",
-      "updated_ts": 1796283029
+      "rename_to": "",
+      "updated_ts": 1796283630
+    },
+    "主控和影心牵手3.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283665
+    },
+    "主控和影心牵手4.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283710
+    },
+    "主控和影心牵手5.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283735
+    },
+    "主控和影心牵手在湖面.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283603
     },
     "初单条纹背带裤海滩.png": {
       "category": "like",
@@ -298,6 +178,11 @@
       "rename_to": "",
       "updated_ts": 1796265314
     },
+    "初音侧躺.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283075
+    },
     "初音便服富士山.png": {
       "category": "like",
       "rename_to": "",
@@ -318,6 +203,11 @@
       "rename_to": "",
       "updated_ts": 1796269513
     },
+    "初音卧室内衣.png": {
+      "category": "keep",
+      "rename_to": "",
+      "updated_ts": 1796282346
+    },
     "初音卫衣短裤富士山.png": {
       "category": "like",
       "rename_to": "",
@@ -327,6 +217,11 @@
       "category": "like",
       "rename_to": "",
       "updated_ts": 1796271212
+    },
+    "初音女仆装喝酒.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283164
     },
     "初音女仆装小屋.png": {
       "category": "keep",
@@ -338,10 +233,35 @@
       "rename_to": "",
       "updated_ts": 1796269775
     },
+    "初音小屋脱衣.png": {
+      "category": "keep",
+      "rename_to": "",
+      "updated_ts": 1796282316
+    },
+    "初音屋内酒后.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282859
+    },
+    "初音巫女服.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283029
+    },
     "初音巫女服小屋.png": {
       "category": "keep",
       "rename_to": "",
       "updated_ts": 1796270306
+    },
+    "初音巫女服屋内.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282934
+    },
+    "初音巫女服扶脸.png": {
+      "category": "keep",
+      "rename_to": "",
+      "updated_ts": 1796282396
     },
     "初音巫女服神社.png": {
       "category": "keep",
@@ -352,6 +272,16 @@
       "category": "keep",
       "rename_to": "",
       "updated_ts": 1796271273
+    },
+    "初音巫女服趴扶脸.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283103
+    },
+    "初音巫女服雨后.png": {
+      "category": "keep",
+      "rename_to": "",
+      "updated_ts": 1796282539
     },
     "初音常服富士山.png": {
       "category": "like",
@@ -368,6 +298,16 @@
       "rename_to": "",
       "updated_ts": 1796263836
     },
+    "初音常服海滩.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283186
+    },
+    "初音常服海边.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283796
+    },
     "初音条纹背带裤富士山.png": {
       "category": "like",
       "rename_to": "",
@@ -383,10 +323,25 @@
       "rename_to": "",
       "updated_ts": 1796263826
     },
+    "初音水手服屋内.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282987
+    },
     "初音汉服湖边.png": {
       "category": "like",
       "rename_to": "",
       "updated_ts": 1796267420
+    },
+    "初音沙发水手服.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283141
+    },
+    "初音浴袍大街雨后.png": {
+      "category": "keep",
+      "rename_to": "",
+      "updated_ts": 1796282565
     },
     "初音睡衣遮羞.png": {
       "category": "like",
@@ -433,6 +388,11 @@
       "rename_to": "",
       "updated_ts": 1796269465
     },
+    "初音脸部特写.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282861
+    },
     "初音花裙水族馆.png": {
       "category": "like",
       "rename_to": "",
@@ -448,265 +408,100 @@
       "rename_to": "",
       "updated_ts": 1796265117
     },
+    "初音花裙海边2.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283821
+    },
+    "初音露肩小屋.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282698
+    },
     "初音露肩浴衣贩卖机前.png": {
       "category": "keep",
       "rename_to": "",
       "updated_ts": 1796277667
+    },
+    "初音露肩浴袍.png": {
+      "category": "keep",
+      "rename_to": "",
+      "updated_ts": 1796282418
+    },
+    "初音黑礼服小屋.png": {
+      "category": "keep",
+      "rename_to": "",
+      "updated_ts": 1796282287
+    },
+    "塞尔达扶发.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283265
+    },
+    "少女撩发.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283309
+    },
+    "少女撩发回头.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283384
+    },
+    "少女撩发背影.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283362
+    },
+    "少女理发.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283288
+    },
+    "影心.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283406
+    },
+    "影心撩发.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283428
+    },
+    "明萨拉侧躺.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283465
+    },
+    "明萨拉森林散步.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283681
+    },
+    "明萨拉森林漫步.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283485
+    },
+    "明萨拉森林漫步（正面）.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283514
     },
     "条纹背带裤教堂.png": {
       "category": "like",
       "rename_to": "",
       "updated_ts": 1796263833
     },
-    "ComfyUI_2026-11-26_HH-51-36_00001_.png": {
+    "金发兜帽少发撩发.png": {
       "category": "like",
       "rename_to": "",
-      "updated_ts": 1796282136
-    },
-    "ComfyUI_2026-11-26_HH-16-55_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282137
-    },
-    "ComfyUI_2026-11-26_HH-17-20_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282139
-    },
-    "ComfyUI_catgirl_cloud_test2_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282139
-    },
-    "ComfyUI_catgirl_cloud_test3_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282140
-    },
-    "ComfyUI_catgirl_cloud_test4_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282142
-    },
-    "ComfyUI_2026-11-26_HH-38-03_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282142
-    },
-    "ComfyUI_catgirl_cloud_rella_00002_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282143
-    },
-    "ComfyUI_catgirl_cloud_rella_wind_00003_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282147
-    },
-    "ComfyUI_2026-11-27_HH-03-07_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282148
-    },
-    "ComfyUI_2026-11-27_HH-21-49_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282149
-    },
-    "ComfyUI_2026-11-27_HH-09-05_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282150
-    },
-    "ComfyUI_2026-11-27_HH-39-12_00001_ .png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282151
-    },
-    "ComfyUI_2026-11-30_HH-42-33_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282152
-    },
-    "ComfyUI_2026-11-30_HH-46-15_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282154
-    },
-    "ComfyUI_2026-11-30_HH-51-18_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282154
-    },
-    "ComfyUI_2026-11-30_HH-56-06_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282155
-    },
-    "ComfyUI_2026-11-30_HH-05-57_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282157
-    },
-    "ComfyUI_2026-11-30_HH-08-50_00001_.png": {
-      "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796282158
-    },
-    "ComfyUI_2026-11-30_HH-11-33_00001_.png": {
-      "category": "like",
-      "rename_to": "tifa扶发.png",
-      "updated_ts": 1796283246
-    },
-    "ComfyUI_2026-12-02_HH-47-21_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796283201
-    },
-    "ComfyUI_2026-11-30_HH-19-11_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796283210
-    },
-    "ComfyUI_2026-11-30_HH-14-35_00001_.png": {
-      "category": "like",
-      "rename_to": "塞尔达扶发.png",
-      "updated_ts": 1796283265
-    },
-    "ComfyUI_2026-11-30_HH-22-15_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796283273
-    },
-    "ComfyUI_2026-11-30_HH-42-43_00001_.png": {
-      "category": "like",
-      "rename_to": "少女理发.png",
-      "updated_ts": 1796283288
-    },
-    "ComfyUI_2026-11-30_HH-47-29_00001_.png": {
-      "category": "like",
-      "rename_to": "少女撩发.png",
-      "updated_ts": 1796283309
-    },
-    "ComfyUI_2026-11-30_HH-56-31_00001_.png": {
-      "category": "like",
-      "rename_to": "金发兜帽少发撩发.png",
       "updated_ts": 1796283341
     },
-    "ComfyUI_2026-12-01_HH-03-59_00001_.png": {
+    "阿斯代伦.png": {
       "category": "like",
-      "rename_to": "少女撩发背影.png",
-      "updated_ts": 1796283362
-    },
-    "ComfyUI_2026-12-01_HH-05-50_00001_.png": {
-      "category": "like",
-      "rename_to": "少女撩发回头.png",
-      "updated_ts": 1796283384
-    },
-    "ComfyUI_2026-12-01_HH-04-11_00001_.png": {
-      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796283392
-    },
-    "ComfyUI_2026-12-01_HH-12-49_00001_.png": {
-      "category": "like",
-      "rename_to": "影心.png",
-      "updated_ts": 1796283406
-    },
-    "ComfyUI_2026-12-01_HH-17-58_00001_.png": {
-      "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796283413
-    },
-    "ComfyUI_2026-12-01_HH-25-42_00001_.png": {
-      "category": "like",
-      "rename_to": "影心撩发.png",
-      "updated_ts": 1796283428
-    },
-    "ComfyUI_2026-12-01_HH-34-24_00001_.png": {
-      "category": "like",
-      "rename_to": "阿斯代伦.png",
       "updated_ts": 1796283446
-    },
-    "ComfyUI_2026-12-01_HH-09-41_00001_.png": {
-      "category": "like",
-      "rename_to": "明萨拉侧躺.png",
-      "updated_ts": 1796283465
-    },
-    "ComfyUI_2026-12-01_HH-23-42_00001_.png": {
-      "category": "like",
-      "rename_to": "明萨拉森林漫步.png",
-      "updated_ts": 1796283485
-    },
-    "ComfyUI_2026-12-01_HH-28-01_00001_.png": {
-      "category": "like",
-      "rename_to": "明萨拉森林漫步（正面）.png",
-      "updated_ts": 1796283514
-    },
-    "ComfyUI_2026-12-02_HH-31-26_00001_.png": {
-      "category": "dislike",
-      "rename_to": "主控和影心湖边散步.png",
-      "updated_ts": 1796283557
-    },
-    "ComfyUI_2026-12-02_HH-45-08_00001_.png": {
-      "category": "like",
-      "rename_to": "主控和影心牵手.png",
-      "updated_ts": 1796283578
-    },
-    "ComfyUI_2026-12-02_HH-30-30_00001_.png": {
-      "category": "like",
-      "rename_to": "主控和影心牵手在湖面.png",
-      "updated_ts": 1796283603
-    },
-    "ComfyUI_2026-12-02_HH-43-23_00001_.png": {
-      "category": "like",
-      "rename_to": "主控和影心牵手2.png",
-      "updated_ts": 1796283630
-    },
-    "ComfyUI_2026-12-02_18-04-52_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796283642
-    },
-    "ComfyUI_2026-12-02_18-09-26_00001_.png": {
-      "category": "like",
-      "rename_to": "主控和影心牵手3.png",
-      "updated_ts": 1796283665
-    },
-    "ComfyUI_2026-12-02_HH-12-03_00001_.png": {
-      "category": "like",
-      "rename_to": "明萨拉森林散步.png",
-      "updated_ts": 1796283681
-    },
-    "ComfyUI_2026-12-02_HH-29-31_00001_.png": {
-      "category": "like",
-      "rename_to": "主控和影心牵手4.png",
-      "updated_ts": 1796283710
-    },
-    "ComfyUI_bg3_removed_test_00001_.png": {
-      "category": "like",
-      "rename_to": "主控和影心牵手5.png",
-      "updated_ts": 1796283735
-    },
-    "ablate_v1_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796283744
-    },
-    "exp_noob_t1_00001_.png": {
-      "category": "like",
-      "rename_to": "初音常服海边.png",
-      "updated_ts": 1796283796
-    },
-    "e2e_v2_mode1_img2_00002_.png": {
-      "category": "like",
-      "rename_to": "初音花裙海边2.png",
-      "updated_ts": 1796283821
-    },
-    "ablate_v4_img2_00001_.png": {
-      "category": "dislike",
-      "rename_to": "",
-      "updated_ts": 1796283776
     }
   }
 }
