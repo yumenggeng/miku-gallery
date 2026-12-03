@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796283043,
-  "updated_at": "2026-12-03 15:30:43",
+  "updated_ts": 1796283076,
+  "updated_at": "2026-12-03 15:31:16",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -209,9 +209,9 @@
       "updated_ts": 1796283041
     },
     "ComfyUI_2026-11-13_HH-36-59_00001_.png": {
-      "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796277623
+      "category": "like",
+      "rename_to": "初音侧躺.png",
+      "updated_ts": 1796283075
     },
     "ComfyUI_2026-11-13_HH-38-12_00001_.png": {
       "category": "dislike",
