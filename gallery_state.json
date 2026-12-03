@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282707,
-  "updated_at": "2026-12-03 15:25:07",
+  "updated_ts": 1796282732,
+  "updated_at": "2026-12-03 15:25:32",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -25,8 +25,8 @@
     },
     "ComfyUI_2026-11-12_HH-08-40_00009_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796277646
+      "rename_to": "初音脸部特写.png",
+      "updated_ts": 1796282731
     },
     "ComfyUI_2026-11-12_HH-12-51_00001_.png": {
       "category": "keep",
