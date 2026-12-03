@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282614,
-  "updated_at": "2026-12-03 15:23:34",
+  "updated_ts": 1796282616,
+  "updated_at": "2026-12-03 15:23:36",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "keep",
@@ -74,9 +74,9 @@
       "updated_ts": 1796282590
     },
     "ComfyUI_2026-11-12_HH-25-57_00002_.png": {
-      "category": "keep",
+      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796277654
+      "updated_ts": 1796282615
     },
     "ComfyUI_2026-11-12_HH-25-57_00005_.png": {
       "category": "dislike",
@@ -84,9 +84,9 @@
       "updated_ts": 1796282612
     },
     "ComfyUI_2026-11-12_HH-25-57_00006_.png": {
-      "category": "keep",
+      "category": "dislike",
       "rename_to": "",
-      "updated_ts": 1796277652
+      "updated_ts": 1796282614
     },
     "ComfyUI_2026-11-12_HH-25-58_00001_.png": {
       "category": "keep",
