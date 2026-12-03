@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796263407,
-  "updated_at": "2026-12-03 10:03:27",
+  "updated_ts": 1796263409,
+  "updated_at": "2026-12-03 10:03:29",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -212,6 +212,16 @@
       "category": "dislike",
       "rename_to": "",
       "updated_ts": 1796263406
+    },
+    "Test2_Murata_1K_00001_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263407
+    },
+    "Test2_IPA_CN_Final2K_SFX.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263409
     }
   }
 }
