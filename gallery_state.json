@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796269658,
-  "updated_at": "2026-12-03 11:47:38",
+  "updated_ts": 1796269672,
+  "updated_at": "2026-12-03 11:47:52",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -815,8 +815,8 @@
     },
     "ComfyUI_2026-11-12_HH-17-20_00014_.png": {
       "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796269657
+      "rename_to": "初始音白礼服.png",
+      "updated_ts": 1796269671
     }
   }
 }
