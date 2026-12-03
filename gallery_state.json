@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796263401,
-  "updated_at": "2026-12-03 10:03:21",
+  "updated_ts": 1796263404,
+  "updated_at": "2026-12-03 10:03:24",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -197,6 +197,16 @@
       "category": "dislike",
       "rename_to": "",
       "updated_ts": 1796263400
+    },
+    "Test2_MangaLora_1K_00001_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263402
+    },
+    "Test2_V2Workflow_2K_00001_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263403
     }
   }
 }
