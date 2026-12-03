@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282998,
-  "updated_at": "2026-12-03 15:29:58",
+  "updated_ts": 1796283025,
+  "updated_at": "2026-12-03 15:30:25",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -265,8 +265,8 @@
     },
     "ComfyUI_2026-11-13_HH-56-16_00001_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796277627
+      "rename_to": "初音巫女服.png",
+      "updated_ts": 1796283024
     },
     "初单条纹背带裤海滩.png": {
       "category": "like",
