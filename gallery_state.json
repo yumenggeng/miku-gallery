@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796283665,
-  "updated_at": "2026-12-03 15:41:05",
+  "updated_ts": 1796283670,
+  "updated_at": "2026-12-03 15:41:10",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -672,6 +672,11 @@
       "category": "like",
       "rename_to": "主控和影心牵手3.png",
       "updated_ts": 1796283665
+    },
+    "ComfyUI_2026-12-02_HH-12-03_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796283669
     }
   }
 }
