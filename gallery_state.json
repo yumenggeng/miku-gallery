@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796264242,
-  "updated_at": "2026-12-03 10:17:22",
+  "updated_ts": 1796264254,
+  "updated_at": "2026-12-03 10:17:34",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -347,6 +347,11 @@
       "category": "none",
       "rename_to": "初音常服富士山.png",
       "updated_ts": 1796264240
+    },
+    "ComfyUI_2026-11-14_HH-08-29_00009_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796264253
     }
   }
 }
