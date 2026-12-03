@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282941,
-  "updated_at": "2026-12-03 15:29:01",
+  "updated_ts": 1796282968,
+  "updated_at": "2026-12-03 15:29:28",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -220,8 +220,8 @@
     },
     "ComfyUI_2026-11-13_HH-39-57_00001_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796277631
+      "rename_to": "初音水手服屋内.png",
+      "updated_ts": 1796282967
     },
     "ComfyUI_2026-11-13_HH-40-30_00006_.png": {
       "category": "keep",
