@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796269513,
-  "updated_at": "2026-12-03 11:45:13",
+  "updated_ts": 1796269567,
+  "updated_at": "2026-12-03 11:46:07",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -787,6 +787,11 @@
       "category": "like",
       "rename_to": "初音内衣酒店.png",
       "updated_ts": 1796269513
+    },
+    "ComfyUI_2026-11-12_HH-17-20_00009_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796269565
     }
   }
 }
