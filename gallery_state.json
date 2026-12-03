@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796263258,
-  "updated_at": "2026-12-03 10:00:58",
+  "updated_ts": 1796263261,
+  "updated_at": "2026-12-03 10:01:01",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -162,6 +162,16 @@
       "category": "dislike",
       "rename_to": "",
       "updated_ts": 1796263257
+    },
+    "qwen_t2_closeup_raw_00001_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263259
+    },
+    "Qwen2511_2K_00001_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263260
     }
   }
 }
