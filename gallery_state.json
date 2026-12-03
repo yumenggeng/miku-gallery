@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796270093,
-  "updated_at": "2026-12-03 11:54:53",
+  "updated_ts": 1796270130,
+  "updated_at": "2026-12-03 11:55:30",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -1040,8 +1040,8 @@
     },
     "ComfyUI_2026-11-12_HH-23-26_00007_.png": {
       "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796270091
+      "rename_to": "初音秋装小屋.png",
+      "updated_ts": 1796270129
     }
   }
 }
