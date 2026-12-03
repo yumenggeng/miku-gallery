@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796267609,
-  "updated_at": "2026-12-03 11:13:29",
+  "updated_ts": 1796267625,
+  "updated_at": "2026-12-03 11:13:45",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -670,8 +670,8 @@
     },
     "ComfyUI_2026-11-11_HH-46-16_00001_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796267607
+      "rename_to": "初音巫女服神社.png",
+      "updated_ts": 1796267624
     }
   }
 }
