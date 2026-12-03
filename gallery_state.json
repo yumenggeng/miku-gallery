@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796283173,
-  "updated_at": "2026-12-03 15:32:53",
+  "updated_ts": 1796283187,
+  "updated_at": "2026-12-03 15:33:07",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -250,8 +250,8 @@
     },
     "ComfyUI_2026-11-13_HH-45-10_00002_.png": {
       "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796283172
+      "rename_to": "初音常服海滩.png",
+      "updated_ts": 1796283186
     },
     "ComfyUI_2026-11-13_HH-45-30_00001_.png": {
       "category": "dislike",
