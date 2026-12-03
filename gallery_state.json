@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796263827,
-  "updated_at": "2026-12-03 10:10:27",
+  "updated_ts": 1796263835,
+  "updated_at": "2026-12-03 10:10:35",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -9,14 +9,14 @@
       "updated_ts": 1796262696
     },
     "ComfyUI_2026-11-15_HH-56-44_00004_.png": {
-      "category": "keep",
+      "category": "like",
       "rename_to": "条纹背带裤教堂.png",
-      "updated_ts": 1796262771
+      "updated_ts": 1796263833
     },
     "ComfyUI_2026-11-15_HH-56-44_00003_.png": {
-      "category": "keep",
+      "category": "like",
       "rename_to": "初音便服水族馆.png",
-      "updated_ts": 1796263043
+      "updated_ts": 1796263834
     },
     "ComfyUI_2026-11-15_HH-56-44_00002_.png": {
       "category": "dislike",
