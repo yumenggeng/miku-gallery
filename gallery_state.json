@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796263193,
-  "updated_at": "2026-12-03 09:59:53",
+  "updated_ts": 1796263197,
+  "updated_at": "2026-12-03 09:59:57",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -47,6 +47,11 @@
       "category": "dislike",
       "rename_to": "",
       "updated_ts": 1796263192
+    },
+    "qwen_t4_text_style_8step_00001_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263195
     }
   }
 }
