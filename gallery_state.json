@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796264465,
-  "updated_at": "2026-12-03 10:21:05",
+  "updated_ts": 1796264480,
+  "updated_at": "2026-12-03 10:21:20",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -370,8 +370,8 @@
     },
     "ComfyUI_2026-11-14_HH-08-29_00004_.png": {
       "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796264464
+      "rename_to": "初音常服教堂.png",
+      "updated_ts": 1796264479
     }
   }
 }
