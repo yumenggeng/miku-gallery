@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282857,
-  "updated_at": "2026-12-03 15:27:37",
+  "updated_ts": 1796282860,
+  "updated_at": "2026-12-03 15:27:40",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -144,9 +144,9 @@
       "updated_ts": 1796277625
     },
     "ComfyUI_2026-11-13_HH-18-52_00008_.png": {
-      "category": "keep",
+      "category": "like",
       "rename_to": "初音屋内酒后.png",
-      "updated_ts": 1796282855
+      "updated_ts": 1796282859
     },
     "ComfyUI_2026-11-13_HH-18-52_00009_.png": {
       "category": "dislike",
