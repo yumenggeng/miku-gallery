@@ -1,11 +1,11 @@
 window.GALLERY_DATA = {
-  "updated_ts": 1796228979,
-  "updated_at": "2026-12-03 00:29:39",
+  "updated_ts": 1796261544,
+  "updated_at": "2026-12-03 09:32:24",
   "days_window": 7,
-  "total_count": 119,
+  "total_count": 118,
   "liked_count": 0,
   "kept_count": 0,
-  "total_size_mb": 387.94,
+  "total_size_mb": 384.68,
   "images": [
     {
       "name": "ComfyUI_bg3_removed_test_00001_.png",
@@ -3426,35 +3426,6 @@ window.GALLERY_DATA = {
       "facedetailer": true,
       "has_workflow": true,
       "thumb": "thumbs/ComfyUI_2026-11-26_HH-51-36_00001_.webp"
-    },
-    {
-      "name": "ComfyUI_2026-11-26_HH-36-33_00001_.png",
-      "path": "ComfyUI_2026-11-26_HH-36-33_00001_.png",
-      "category": "none",
-      "liked": false,
-      "mtime": 1795624828,
-      "date": "2026-11-26 00:40:28",
-      "day": "2026-11-26",
-      "size": 3414751,
-      "width": 2048,
-      "height": 1152,
-      "model": "NoobAI-XL-Vpred-v1.0 (1).safetensors",
-      "loras": [
-        "miku_style_v1-000005.safetensors (0.75)"
-      ],
-      "seed": 976609090526320,
-      "steps": 28,
-      "cfg": 5.5,
-      "sampler": "euler_ancestral",
-      "scheduler": "normal",
-      "denoise": 1.0,
-      "positive": "masterpiece, best quality, newest, absurdres, highres, year 2024, rella,\n1girl, solo, hatsune miku, aqua hair, very long hair, twintails, square hair ornament, aqua eyes, headphones, headset, sleeveless shirt, grey shirt, collared shirt, necktie, aqua necktie, detached sleeves, black sleeves, pleated skirt, black skirt, thighhighs, black thighhighs, sitting in booth, cushioned booth, brown leather booth, at table, leaning forward, chin on hand, elbow on table, looking at viewer, gentle smile, dark wooden table, ceramic coffee cup, saucer, silver spoon, strawberry shortcake, dessert plate, fork, glass of water, open book, tabletop menu, napkin holder, sugar bowl, cafe, japanese cafe, kissaten, dark wood interior, wooden wainscoting, brick wall, wooden ceiling beams, vintage ceiling fan, sitting by window, large wooden window, lace curtains, sunlight through window, potted plants on windowsill, small glass bottles on windowsill, hanging stained glass ornament, quiet street outside window, brick buildings outside, trees outside, wooden wall shelves, rows of books and magazines on shelves, antique radio on shelf, vintage hand coffee grinder, glass jars of coffee beans, framed vintage posters, framed paintings, antique pendulum wall clock, chalkboard menu on wall, hanging dried flowers, hanging potted ferns, wooden coat rack in corner, adjacent empty wooden booths, warm glass pendant lamps, wooden counter in background, glass pastry display case in background",
-      "positive_template": "",
-      "negative": "worst quality, bad quality, low quality, normal quality, very displeasing, displeasing, old, early, lowres, bad anatomy, bad hands, mutated hands, extra fingers, missing fingers, fused fingers, too many fingers, interlocked fingers, extra limbs, disconnected limbs, floating limbs, malformed limbs, poorly drawn face, blurry, out of focus, hazy, foggy, washed out, muddy colors, indistinct edges, jpeg artifacts, signature, watermark, username, text, logo, chromatic aberration, thick outlines, heavy lineart, bold lines",
-      "upscale": "",
-      "facedetailer": true,
-      "has_workflow": true,
-      "thumb": "thumbs/ComfyUI_2026-11-26_HH-36-33_00001_.webp"
     }
   ]
 };
