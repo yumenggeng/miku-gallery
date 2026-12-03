@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282541,
-  "updated_at": "2026-12-03 15:22:21",
+  "updated_ts": 1796282566,
+  "updated_at": "2026-12-03 15:22:46",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "keep",
@@ -130,8 +130,8 @@
     },
     "ComfyUI_2026-11-12_HH-52-17_00005_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796277658
+      "rename_to": "初音浴袍大街雨后.png",
+      "updated_ts": 1796282565
     },
     "ComfyUI_2026-11-12_HH-52-17_00007_.png": {
       "category": "keep",
