@@ -36,7 +36,7 @@ from PIL import Image
 
 # ================= 配置区域 =================
 DEFAULT_DAYS = 7
-BATCH_SIZE_MB = 80  # 每批次推送的最大体积 (MB)，避免代理或 HTTP 超时
+BATCH_SIZE_MB = 20  # 每批次推送的最大体积 (MB)，避免代理 HTTP 超时或断流
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 THUMB_DIR_NAME = "thumbs"
 FAV_DIR_NAME = "喜爱"
@@ -670,6 +670,37 @@ def fast_forward_if_no_ahead() -> None:
         run_git(["reset", "--mixed", "origin/main"], check=True)
 
 
+def reset_stalled_unpushed_batches() -> None:
+    """若本地存在上次中断未推送成功的自动批次/同步提交，无损回退指针到 origin/main（不改动磁盘文件）以便重新小批次推送"""
+    ahead, behind = get_ahead_behind()
+    if ahead <= 0 or behind != 0:
+        return
+    res = run_git(["log", "--format=%s", "origin/main..HEAD"], check=False)
+    subjects = [line.strip() for line in res.stdout.splitlines() if line.strip()]
+    auto_prefixes = (
+        "Upload gallery images batch",
+        "Update gallery UI",
+        "Merge remote-tracking",
+    )
+    if subjects and all(any(s.startswith(pfx) for pfx in auto_prefixes) for s in subjects):
+        log(f"检测到上次遗留 {len(subjects)} 个未推送成功的自动同步提交，正在无损重置索引至 origin/main 后按小批次重推...")
+        run_git(["reset", "--mixed", "origin/main"], check=True)
+
+
+def push_with_retry(label: str, set_upstream: bool = False, max_attempts: int = 3) -> bool:
+    """带重试与提示的 Git 推送"""
+    cmd = ["push", "-u", "origin", "main"] if set_upstream else ["push", "origin", "main"]
+    for attempt in range(1, max_attempts + 1):
+        log(f"正在推送{label}至 GitHub (尝试 {attempt}/{max_attempts})...")
+        pres = run_git(cmd, check=False, capture=False)
+        if pres.returncode == 0:
+            return True
+        if attempt < max_attempts:
+            log("警告: 推送中断，3 秒后重试...")
+            time.sleep(3)
+    return False
+
+
 def merge_remote_if_diverged() -> None:
     """若本地有未推送提交且云端同时有网页操作提交，在本地提交完成后用 -s ours 无冲突合并指针"""
     ahead, behind = get_ahead_behind()
@@ -692,6 +723,7 @@ def main() -> None:
         run_git(["config", "https.proxy", proxy], check=False)
     run_git(["config", "core.quotepath", "false"], check=False)
     run_git(["config", "http.postBuffer", "524288000"], check=False)
+    run_git(["config", "http.version", "HTTP/1.1"], check=False)
     if not run_git(["config", "--get", "user.name"], check=False).stdout.strip():
         run_git(["config", "user.name", "yumenggeng"], check=False)
     if not run_git(["config", "--get", "user.email"], check=False).stdout.strip():
@@ -808,9 +840,60 @@ def main() -> None:
         log("已指定 --no-push，跳过 Git 上传步骤。")
         return
 
-    # 7. 无冲突对齐分支指针并清理旧索引
+    # 7. 无冲突对齐分支指针（如上次大包卡死，先无损回退到 origin/main，不删磁盘任何图片）
     fast_forward_if_no_ahead()
+    reset_stalled_unpushed_batches()
 
+    # 8. 先分小批次上传新增或改过路径的原图（每批 <=20MB），全部传完后再推最新索引与网页，避免线上有图无原图
+    fresh_ls = run_git(["ls-files"], check=True)
+    fresh_tracked = {line.strip() for line in fresh_ls.stdout.splitlines() if line.strip()}
+    diff_work = run_git(["diff", "--name-only"], check=True)
+    modified_tracked = {line.strip() for line in diff_work.stdout.splitlines() if line.strip()}
+
+    pending_images = [
+        item["path"].replace("\\", "/")
+        for item in images_meta
+        if item["path"].replace("\\", "/") not in fresh_tracked
+        or item["path"].replace("\\", "/") in modified_tracked
+    ]
+
+    if not pending_images:
+        log("所有近 7 天原图、喜爱及保留原图均已存在于 GitHub 仓库索引中！")
+    else:
+        total_pending_mb = sum((OUTPUT_DIR / fn).stat().st_size for fn in pending_images) / (1024 * 1024)
+        log(f"共有 {len(pending_images)} 张原图待上传/更新路径 (总计 {total_pending_mb:.1f} MB，按每批 <= {BATCH_SIZE_MB} MB 切分)...")
+
+        batches: list[list[str]] = []
+        cur_batch: list[str] = []
+        cur_bytes = 0
+        max_bytes = int(BATCH_SIZE_MB * 1024 * 1024)
+
+        for fn in pending_images:
+            fsize = (OUTPUT_DIR / fn).stat().st_size
+            if cur_batch and (cur_bytes + fsize > max_bytes):
+                batches.append(cur_batch)
+                cur_batch = [fn]
+                cur_bytes = fsize
+            else:
+                cur_batch.append(fn)
+                cur_bytes += fsize
+        if cur_batch:
+            batches.append(cur_batch)
+
+        for b_idx, batch in enumerate(batches, 1):
+            b_mb = sum((OUTPUT_DIR / fn).stat().st_size for fn in batch) / (1024 * 1024)
+            log(f"--- 正在处理第 {b_idx}/{len(batches)} 批原图 ({len(batch)} 张, {b_mb:.1f} MB) ---")
+            run_git(["add", "-f", "--"] + batch, check=True)
+            commit_msg = f"Upload gallery images batch {b_idx}/{len(batches)} ({len(batch)} imgs)"
+            run_git(["commit", "-m", commit_msg], check=False)
+
+            if push_with_retry(f"第 {b_idx}/{len(batches)} 批原图", set_upstream=False):
+                log(f"第 {b_idx}/{len(batches)} 批推送成功！")
+            else:
+                log(f"错误: 第 {b_idx} 批推送失败，请检查网络或代理 (127.0.0.1:7890) 后重新运行脚本（已上传的批次不会重复上传）。")
+                sys.exit(1)
+
+    # 9. 全部原图就位后，清理过期/已删索引，再统一提交并推送画廊网页、分类状态、缩略图与最新 gallery_data.js
     core_files = [
         ".gitignore",
         "index.html",
@@ -851,68 +934,16 @@ def main() -> None:
 
     merge_remote_if_diverged()
 
-    unpushed = run_git(["rev-list", "--count", "origin/main..HEAD"], check=False)
-    if unpushed.returncode != 0 or int(unpushed.stdout.strip() or "0") > 0:
-        log("正在推送画廊页面与缩略图至 GitHub...")
-        pres = run_git(["push", "-u", "origin", "main"], check=False, capture=False)
-        if pres.returncode != 0:
-            log("警告: 核心文件推送返回非零，将在后续重试...")
+    ahead, _ = get_ahead_behind()
+    if ahead > 0:
+        if not push_with_retry("画廊页面、索引与缩略图", set_upstream=True):
+            log("错误: 核心索引/网页推送至 GitHub 失败，请检查网络或代理 (127.0.0.1:7890) 后重试！")
+            sys.exit(1)
 
-    # 8. 检测所有未跟踪或已修改的原图（注意：由于 .gitignore 含 *，必须直接比对 ls-files，不能用 git status）
-    fresh_ls = run_git(["ls-files"], check=True)
-    fresh_tracked = {line.strip() for line in fresh_ls.stdout.splitlines() if line.strip()}
-    diff_work = run_git(["diff", "--name-only"], check=True)
-    modified_tracked = {line.strip() for line in diff_work.stdout.splitlines() if line.strip()}
-
-    pending_images = [
-        item["path"].replace("\\", "/")
-        for item in images_meta
-        if item["path"].replace("\\", "/") not in fresh_tracked
-        or item["path"].replace("\\", "/") in modified_tracked
-    ]
-
-    if not pending_images:
-        log("所有近 7 天原图、喜爱及保留原图均已同步在 GitHub 仓库中，无需重复上传！")
-    else:
-        total_pending_mb = sum((OUTPUT_DIR / fn).stat().st_size for fn in pending_images) / (1024 * 1024)
-        log(f"共有 {len(pending_images)} 张原图待上传/更新路径 (总计 {total_pending_mb:.1f} MB)...")
-
-        batches: list[list[str]] = []
-        cur_batch: list[str] = []
-        cur_bytes = 0
-        max_bytes = int(BATCH_SIZE_MB * 1024 * 1024)
-
-        for fn in pending_images:
-            fsize = (OUTPUT_DIR / fn).stat().st_size
-            if cur_batch and (cur_bytes + fsize > max_bytes):
-                batches.append(cur_batch)
-                cur_batch = [fn]
-                cur_bytes = fsize
-            else:
-                cur_batch.append(fn)
-                cur_bytes += fsize
-        if cur_batch:
-            batches.append(cur_batch)
-
-        for b_idx, batch in enumerate(batches, 1):
-            b_mb = sum((OUTPUT_DIR / fn).stat().st_size for fn in batch) / (1024 * 1024)
-            log(f"--- 正在处理第 {b_idx}/{len(batches)} 批原图 ({len(batch)} 张, {b_mb:.1f} MB) ---")
-            run_git(["add", "-f", "--"] + batch, check=True)
-            commit_msg = f"Upload gallery images batch {b_idx}/{len(batches)} ({len(batch)} imgs)"
-            run_git(["commit", "-m", commit_msg], check=False)
-
-            for attempt in range(1, 4):
-                log(f"正在推送到 GitHub (第 {b_idx}/{len(batches)} 批, 尝试 {attempt}/3)...")
-                pres = run_git(["push", "origin", "main"], check=False, capture=False)
-                if pres.returncode == 0:
-                    log(f"第 {b_idx}/{len(batches)} 批推送成功！")
-                    break
-                else:
-                    log("警告: 推送中断，3 秒后重试...")
-                    time.sleep(3)
-            else:
-                log(f"错误: 第 {b_idx} 批推送失败，请检查网络或代理 (127.0.0.1:7890) 后重新运行脚本（已上传的批次不会重复上传）。")
-                sys.exit(1)
+    ahead_final, _ = get_ahead_behind()
+    if ahead_final != 0:
+        log(f"错误: 本地仍有 {ahead_final} 个提交未成功推送到 origin/main，同步未完成！")
+        sys.exit(1)
 
     log("====================================================")
     log("🎉 双向同步全部完成！")
