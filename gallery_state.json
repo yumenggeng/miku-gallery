@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796269724,
-  "updated_at": "2026-12-03 11:48:44",
+  "updated_ts": 1796269761,
+  "updated_at": "2026-12-03 11:49:21",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -847,6 +847,11 @@
       "category": "dislike",
       "rename_to": "",
       "updated_ts": 1796269722
+    },
+    "ComfyUI_2026-11-12_HH-17-20_00018_.png": {
+      "category": "none",
+      "rename_to": "初音小屋内衣需废.png",
+      "updated_ts": 1796269759
     }
   }
 }
