@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796271343,
-  "updated_at": "2026-12-03 12:15:43",
+  "updated_ts": 1796271369,
+  "updated_at": "2026-12-03 12:16:09",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -1110,8 +1110,8 @@
     },
     "ComfyUI_2026-11-12_HH-20-34_00002_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796271341
+      "rename_to": "初音露肩浴衣贩卖机前.png",
+      "updated_ts": 1796271367
     }
   }
 }
