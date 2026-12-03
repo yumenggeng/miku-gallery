@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796282142,
-  "updated_at": "2026-12-03 15:15:42",
+  "updated_ts": 1796282144,
+  "updated_at": "2026-12-03 15:15:44",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "keep",
@@ -487,6 +487,16 @@
       "category": "like",
       "rename_to": "",
       "updated_ts": 1796282142
+    },
+    "ComfyUI_2026-11-26_HH-38-03_00001_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282142
+    },
+    "ComfyUI_catgirl_cloud_rella_00002_.png": {
+      "category": "like",
+      "rename_to": "",
+      "updated_ts": 1796282143
     }
   }
 }
