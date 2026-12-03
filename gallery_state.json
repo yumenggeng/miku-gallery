@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796263682,
-  "updated_at": "2026-12-03 10:08:02",
+  "updated_ts": 1796263819,
+  "updated_at": "2026-12-03 10:10:19",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -307,6 +307,11 @@
       "category": "dislike",
       "rename_to": "",
       "updated_ts": 1796263680
+    },
+    "ComfyUI_2026-11-14_HH-08-29_00017_.png": {
+      "category": "none",
+      "rename_to": "初音条纹背带裤沙滩边.png",
+      "updated_ts": 1796263817
     }
   }
 }
