@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796283451,
-  "updated_at": "2026-12-03 15:37:31",
+  "updated_ts": 1796283466,
+  "updated_at": "2026-12-03 15:37:46",
   "items": {
     "ComfyUI_2026-11-12_HH-08-40_00003_.png": {
       "category": "dislike",
@@ -630,8 +630,8 @@
     },
     "ComfyUI_2026-12-01_HH-09-41_00001_.png": {
       "category": "like",
-      "rename_to": "",
-      "updated_ts": 1796283450
+      "rename_to": "明萨拉侧躺.png",
+      "updated_ts": 1796283465
     }
   }
 }
