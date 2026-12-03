@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796263045,
-  "updated_at": "2026-12-03 09:57:25",
+  "updated_ts": 1796263069,
+  "updated_at": "2026-12-03 09:57:49",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -17,6 +17,11 @@
       "category": "keep",
       "rename_to": "初音便服水族馆.png",
       "updated_ts": 1796263043
+    },
+    "ComfyUI_2026-11-15_HH-56-44_00002_.png": {
+      "category": "dislike",
+      "rename_to": "",
+      "updated_ts": 1796263068
     }
   }
 }
