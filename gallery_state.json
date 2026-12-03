@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796269369,
-  "updated_at": "2026-12-03 11:42:49",
+  "updated_ts": 1796269467,
+  "updated_at": "2026-12-03 11:44:27",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -779,9 +779,9 @@
       "updated_ts": 1796269281
     },
     "ComfyUI_2026-11-12_HH-17-20_00007_.png": {
-      "category": "none",
+      "category": "like",
       "rename_to": "初音脱衣遮羞.png",
-      "updated_ts": 1796269367
+      "updated_ts": 1796269465
     }
   }
 }
