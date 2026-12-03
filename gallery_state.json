@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "updated_ts": 1796262724,
-  "updated_at": "2026-12-03 09:52:04",
+  "updated_ts": 1796262772,
+  "updated_at": "2026-12-03 09:52:52",
   "items": {
     "ComfyUI_2026-11-15_HH-56-44_00005_.png": {
       "category": "dislike",
@@ -10,8 +10,8 @@
     },
     "ComfyUI_2026-11-15_HH-56-44_00004_.png": {
       "category": "keep",
-      "rename_to": "",
-      "updated_ts": 1796262723
+      "rename_to": "条纹背带裤教堂.png",
+      "updated_ts": 1796262771
     }
   }
 }
